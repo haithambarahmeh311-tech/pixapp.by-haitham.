@@ -25,11 +25,25 @@ jobs:
             echo "has=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Detect Gradle version
+        id: gv
+        run: |
+          V=""
+          if [ -f gradle/wrapper/gradle-wrapper.properties ]; then
+            V=$(grep distributionUrl gradle/wrapper/gradle-wrapper.properties | sed -E 's/.*gradle-([0-9.]+)-(bin|all)\.zip.*/\1/')
+          fi
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "Detected Gradle version: '$V'"
+          echo "---- gradle folder ----"
+          ls -R gradle | head -n 30
+          echo "---- AGP version ----"
+          grep -n -i "agp" gradle/libs.versions.toml 2>/dev/null | head -n 5 || true
+
       - name: Setup Gradle (only if no wrapper)
         if: steps.wrapper.outputs.has == 'false'
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: current
+          gradle-version: ${{ steps.gv.outputs.version || '8.14.3' }}
 
       - name: Build debug APK (wrapper)
         if: steps.wrapper.outputs.has == 'true'
