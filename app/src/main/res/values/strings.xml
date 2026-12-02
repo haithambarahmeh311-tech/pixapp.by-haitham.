@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PixelBeat</string>
+    <string name="notification_listener_label">PixelBeat Media Display</string>
+    <string name="permission_required_title">Notification Access Needed</string>
+    <string name="permission_required_subtitle">Allow access to read Anghami &amp; active media</string>
+    <string name="grant_notification_access">Enable Notification Access</string>
+    <string name="no_active_media_title">Waiting for Music</string>
+    <string name="no_active_media_subtitle">Start playing in Anghami or another player</string>
+    <string name="unknown_track">Unknown Track</string>
+    <string name="unknown_artist">Unknown Artist</string>
+    <string name="cd_album_art">Album cover</string>
+    <string name="cd_previous">Previous track</string>
+    <string name="cd_play">Play</string>
+    <string name="cd_pause">Pause</string>
+    <string name="cd_next">Next track</string>
+</resources>
